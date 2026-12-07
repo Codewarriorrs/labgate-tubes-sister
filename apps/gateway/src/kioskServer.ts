@@ -78,7 +78,7 @@ export function createKioskApp(config: KioskServerConfig) {
         eventId,
         roomCode: config.roomCode,
         method: 'manual_pin',
-        identifier: 'PIN-1722',
+        identifier: 'PIN_DARURAT',
         result: 'granted',
         userName: 'Petugas Piket (Emergency)',
         timestamp,
@@ -247,7 +247,7 @@ function getKioskHtml(roomCode: string): string {
       </div>
 
       <button onclick="openPinModal()" class="flat-btn-secondary px-3 py-1.5 text-xs">
-        Emergency PIN (1722)
+        Emergency PIN
       </button>
     </div>
   </header>
@@ -358,7 +358,7 @@ function getKioskHtml(roomCode: string): string {
     <div class="bg-white border border-[#E5E7EB] rounded-[4px] p-6 max-w-sm w-full text-center space-y-4">
       <h3 class="font-bold text-base text-[#1A1A1A]">Emergency Manual PIN</h3>
       <p class="text-xs text-[#4A4A4A]">Masukkan kode PIN petugas piket untuk membuka pintu darurat</p>
-      <input id="pinInput" type="password" maxlength="6" placeholder="PIN (1722)" class="w-full text-center tracking-widest text-xl py-2 bg-white border border-[#D1D5DB] rounded-[4px] text-[#1A1A1A] font-mono focus:outline-none focus:border-[#0066FF]">
+      <input id="pinInput" type="password" maxlength="6" placeholder="Masukkan PIN" class="w-full text-center tracking-widest text-xl py-2 bg-white border border-[#D1D5DB] rounded-[4px] text-[#1A1A1A] font-mono focus:outline-none focus:border-[#0066FF]">
       <div class="flex space-x-2 pt-2 text-xs">
         <button onclick="closePinModal()" class="flat-btn-secondary flex-1 py-2 text-xs">Batal</button>
         <button onclick="submitPin()" class="flat-btn-primary flex-1 py-2 text-xs">Buka Pintu</button>

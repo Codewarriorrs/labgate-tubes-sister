@@ -5,6 +5,14 @@ import { useRouter } from 'next/navigation';
 import { CreditCard, Plus, Trash2, CheckCircle2, AlertCircle } from 'lucide-react';
 import { Card } from '@/types';
 
+const VALID_USERS = [
+  { id: 'usr_mhs_01', label: 'Isya (21120124130051)' },
+  { id: 'usr_mhs_02', label: 'Malvin (21120124130052)' },
+  { id: 'usr_mhs_03', label: 'Bintang (21120124130053)' },
+  { id: 'usr_dosen_01', label: 'Dr. Ir. Danang Setiawan, M.T. (197808202005011001)' },
+  { id: 'usr_admin_01', label: 'Aryo Wicaksono, S.Kom. (198503152010121002)' },
+];
+
 export default function CardsPage() {
   const router = useRouter();
   const [cards, setCards] = useState<Card[]>([]);
@@ -13,7 +21,7 @@ export default function CardsPage() {
 
   // Form Registrasi Kartu
   const [showAddModal, setShowAddModal] = useState(false);
-  const [userId, setUserId] = useState('usr-001');
+  const [userId, setUserId] = useState(VALID_USERS[0].id);
   const [rawUid, setRawUid] = useState('');
   const [label, setLabel] = useState('');
   const [submitting, setSubmitting] = useState(false);
@@ -234,11 +242,11 @@ export default function CardsPage() {
                   className="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:border-[#2A85FF] focus:ring-2 focus:ring-[#2A85FF]/10 bg-white text-slate-900 transition"
                   required
                 >
-                  <option value="usr_mhs_01">Isya (21120124130051)</option>
-                  <option value="usr_mhs_02">Malvin (21120124130052)</option>
-                  <option value="usr_mhs_03">Bintang (21120124130053)</option>
-                  <option value="usr_dosen_01">Dr. Ir. Danang Setiawan, M.T. (197808202005011001)</option>
-                  <option value="usr_admin_01">Aryo Wicaksono, S.Kom. (198503152010121002)</option>
+                  {VALID_USERS.map((u) => (
+                    <option key={u.id} value={u.id}>
+                      {u.label}
+                    </option>
+                  ))}
                 </select>
               </div>
 

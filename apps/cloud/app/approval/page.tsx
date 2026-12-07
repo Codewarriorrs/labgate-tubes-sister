@@ -332,6 +332,10 @@ export default function ApprovalPage() {
                       <span className="inline-flex items-center bg-emerald-600 text-white font-semibold px-2.5 py-0.5 rounded-md text-xs">
                         Disetujui
                       </span>
+                    ) : b.status === 'dibatalkan' ? (
+                      <span className="inline-flex items-center bg-slate-200 text-slate-700 font-semibold px-2.5 py-0.5 rounded-md text-xs">
+                        Dibatalkan
+                      </span>
                     ) : (
                       <span className="inline-flex items-center bg-rose-600 text-white font-semibold px-2.5 py-0.5 rounded-md text-xs">
                         Ditolak

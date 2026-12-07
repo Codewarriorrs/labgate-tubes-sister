@@ -55,6 +55,13 @@ export default function DashboardPage() {
   const [editStart, setEditStart] = useState('');
   const [editEnd, setEditEnd] = useState('');
 
+  // Konversi ISO UTC ke format input datetime-local sesuai zona waktu lokal (WIB)
+  const toLocalDateTimeInput = (isoString: string) => {
+    const d = new Date(isoString);
+    if (Number.isNaN(d.getTime())) return '';
+    return new Date(d.getTime() - d.getTimezoneOffset() * 60000).toISOString().slice(0, 16);
+  };
+
   // Minimum datetime string untuk mencegah tanggal & jam di masa lalu (YYYY-MM-DDTHH:mm)
   const minDateTime = useMemo(() => {
     const now = new Date();
@@ -248,7 +255,7 @@ export default function DashboardPage() {
   };
 
   const currentRoom = rooms.find((r) => r.id === selectedRoomId);
-  const availableEquipments: Equipment[] = currentRoom ? (currentRoom as any).equipments || [] : [];
+  const availableEquipments: Equipment[] = currentRoom ? (currentRoom as any).equipment || [] : [];
 
   return (
     <div className="space-y-6">
@@ -655,6 +662,11 @@ export default function DashboardPage() {
                               Ditolak
                             </span>
                           )}
+                          {b.status === 'dibatalkan' && (
+                            <span className="inline-flex items-center bg-slate-200 text-slate-700 font-semibold px-2.5 py-0.5 rounded-md text-xs">
+                              Dibatalkan
+                            </span>
+                          )}
                         </div>
 
                         {/* Action Buttons */}
@@ -675,8 +687,8 @@ export default function DashboardPage() {
                                 onClick={() => {
                                   setEditingBooking(b);
                                   setEditPurpose(b.purpose);
-                                  setEditStart(b.startTime.substring(0, 16));
-                                  setEditEnd(b.endTime.substring(0, 16));
+                                  setEditStart(toLocalDateTimeInput(b.startTime));
+                                  setEditEnd(toLocalDateTimeInput(b.endTime));
                                 }}
                                 className="btn-pill-secondary px-3.5 sm:px-4 py-2 text-xs font-semibold"
                               >
